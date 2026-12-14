@@ -1,0 +1,30 @@
+---
+layout: default
+---
+{% assign cat = page.filter_category %}
+{% assign posts = site.categories[cat] %}
+
+<section class="hero hero-small">
+  <h1 class="hero-title">
+    {% if cat == '생활 꿀팁' %}💡 {% elsif cat == 'AI 활용' %}🤖 {% endif %}{{ page.title }}
+  </h1>
+  <p class="hero-desc">{{ page.description }}</p>
+  <p class="hero-count">글 {{ posts.size }}편</p>
+</section>
+
+<section class="post-list">
+  {% for post in posts %}
+  <a class="post-card" href="{{ post.url | relative_url }}">
+    <div class="post-card-top">
+      <span class="chip{% if cat == '생활 꿀팁' %} chip-life{% elsif cat == 'AI 활용' %} chip-ai{% endif %}">{{ cat }}</span>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+    </div>
+    <h2 class="post-card-title">{{ post.title }}</h2>
+    <p class="post-card-excerpt">{{ post.content | strip_html | strip_newlines | truncate: 140 }}</p>
+  </a>
+  {% endfor %}
+</section>
+
+{% if posts.size == 0 %}
+<p class="empty">이 카테고리에는 아직 글이 없어요.</p>
+{% endif %}

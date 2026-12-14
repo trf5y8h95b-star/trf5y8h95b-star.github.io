@@ -1,0 +1,29 @@
+---
+layout: default
+---
+<section class="hero">
+  <h1 class="hero-title">{{ site.title }}</h1>
+  <p class="hero-desc">{{ site.description }}</p>
+  <div class="hero-tags">
+    <a class="chip chip-life" href="{{ '/life-tips/' | relative_url }}">생활 꿀팁</a>
+    <a class="chip chip-ai" href="{{ '/ai-notes/' | relative_url }}">AI 활용</a>
+  </div>
+</section>
+
+<section class="post-list">
+  {% for post in site.posts %}
+  {% assign cat = post.categories | first %}
+  <a class="post-card" href="{{ post.url | relative_url }}">
+    <div class="post-card-top">
+      <span class="chip{% if cat == '생활 꿀팁' %} chip-life{% elsif cat == 'AI 활용' %} chip-ai{% endif %}">{{ cat }}</span>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+    </div>
+    <h2 class="post-card-title">{{ post.title }}</h2>
+    <p class="post-card-excerpt">{{ post.content | strip_html | strip_newlines | truncate: 140 }}</p>
+  </a>
+  {% endfor %}
+</section>
+
+{% if site.posts.size == 0 %}
+<p class="empty">아직 글이 없어요. 곧 채워질 예정입니다 🙂</p>
+{% endif %}

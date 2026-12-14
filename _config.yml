@@ -1,0 +1,34 @@
+title: "스위티의 생활 & AI 노트"
+description: "일상 속 실전 생활 꿀팁과 AI 활용 이야기"
+author: "스위티"
+lang: ko-KR
+timezone: Asia/Seoul
+url: "https://trf5y8h95b-star.github.io"
+baseurl: ""
+
+permalink: /posts/:title/
+markdown: kramdown
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+kramdown:
+  input: GFM
+  auto_ids: true
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - .gitignore

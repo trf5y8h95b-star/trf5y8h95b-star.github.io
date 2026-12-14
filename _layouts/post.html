@@ -1,0 +1,28 @@
+---
+layout: default
+---
+<article class="post">
+  {% assign cat = page.categories | first %}
+  <header class="post-header">
+    <div class="post-card-top">
+      <span class="chip{% if cat == '생활 꿀팁' %} chip-life{% elsif cat == 'AI 활용' %} chip-ai{% endif %}">{{ cat }}</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %m월 %d일" }}</time>
+    </div>
+    <h1 class="post-title">{{ page.title }}</h1>
+    {% if page.tags.size > 0 %}
+    <ul class="tag-list">
+      {% for tag in page.tags %}<li>#{{ tag }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </header>
+
+  <div class="post-body">
+    {{ content }}
+  </div>
+
+  <footer class="post-footer">
+    {% assign cat_url = '/life-tips/' %}
+    {% if cat == 'AI 활용' %}{% assign cat_url = '/ai-notes/' %}{% endif %}
+    <a class="back-link" href="{{ cat_url | relative_url }}">← {{ cat }} 글 더 보기</a>
+  </footer>
+</article>
